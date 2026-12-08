@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CatHub 个人插件工作站</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="hub-app">
+    <header class="hub-header">
+      <div class="brand">
+        <img src="../icons/cathub.svg" alt="CatHub" class="brand-icon" />
+        <div>
+          <h1>CatHub</h1>
+          <span class="brand-sub">个人插件工作站</span>
+        </div>
+      </div>
+      <button id="btn-open-newtab" class="btn-ghost" title="打开 CatHub 主页">🏠 主页</button>
+    </header>
+
+    <nav class="hub-tabs">
+      <button class="tab-btn active" data-tab="speed">⚡ 倍速控制</button>
+      <button class="tab-btn" data-tab="media">⬇ 媒体下载 <span id="media-count-badge" class="badge">0</span></button>
+      <button class="tab-btn" data-tab="settings">⚙ 设置</button>
+    </nav>
+
+    <!-- Tab 1: Video Speed Controller -->
+    <section id="tab-speed" class="tab-panel active">
+      <div id="video-status-card" class="status-card">
+        <span class="status-dot"></span>
+        <span id="video-status-text">正在检测当前页面视频...</span>
+        <strong id="current-speed-badge" class="speed-pill">1x</strong>
+      </div>
+
+      <div class="section-head">
+        <span>高速倍速 (2.25x – 5x)</span>
+        <button id="btn-reset-speed" class="link-btn">重置 1x</button>
+      </div>
+      <div id="high-speed-grid" class="speed-grid"></div>
+
+      <div class="section-head" style="margin-top: 12px;">
+        <span>常规倍速 (0.5x – 2x)</span>
+      </div>
+      <div id="std-speed-grid" class="speed-grid"></div>
+
+      <div class="custom-speed-row">
+        <label for="custom-speed-input">自定义倍速</label>
+        <input id="custom-speed-input" type="number" min="0.25" max="16" step="0.25" value="2.5" />
+        <button id="btn-apply-custom-speed" class="btn-primary">应用</button>
+      </div>
+    </section>
+
+    <!-- Tab 2: Universal Media Downloader -->
+    <section id="tab-media" class="tab-panel">
+      <div class="media-toolbar">
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-sub="videos">视频/音乐/文档 (<span id="video-count">0</span>)</button>
+          <button class="sub-tab" data-sub="images">图片 (<span id="image-count">0</span>)</button>
+        </div>
+        <button id="btn-refresh-media" class="btn-ghost small" title="重新扫描">↻ 刷新</button>
+      </div>
+
+      <div id="platform-actions" class="platform-actions hidden"></div>
+
+      <div id="media-videos-list" class="media-list"></div>
+      <div id="media-images-wrap" class="hidden">
+        <div class="batch-bar">
+          <span id="images-hint" class="muted-text">点击图片直接下载原图</span>
+          <button id="btn-download-all-images" class="btn-primary small">⬇ 批量下载</button>
+        </div>
+        <div id="media-images-grid" class="images-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Settings -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="setting-item">
+        <div>
+          <div class="setting-title">全能媒体下载插件</div>
+          <div class="setting-desc">网页音视频/图片自适应下载按钮、拖图下载与后台嗅探（关闭可零内存占用）</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-downloader-enabled" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <div>
+          <div class="setting-title">视频倍速控制插件</div>
+          <div class="setting-desc">原生倍速栏劫持与扩展（支持 2.25x–5x，关闭后立即退出页面监听）</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-speed-enabled" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <div>
+          <div class="setting-title">记住上次使用的倍速</div>
+          <div class="setting-desc">打开新视频时自动恢复上次设置的倍速</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-remember-speed" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <div>
+          <div class="setting-title">键盘快捷键控制倍速</div>
+          <div class="setting-desc">Alt + ] 加速 · Alt + [ 减速 · Alt + 0 重置 1x</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-shortcuts-enabled" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="tips-box">
+        <strong>💡 使用提示</strong>
+        <ul>
+          <li>可在新标签页侧边控制面板或此处随时开启/关闭各功能插件</li>
+          <li>任意网页按 <code>Alt + D</code> 可一键触发下载，拖图片可直接保存原图</li>
+          <li>关闭不用的功能插件会立即停止监听并释放内存</li>
+        </ul>
+      </div>
+    </section>
+
+    <div id="popup-toast" class="popup-toast hidden"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

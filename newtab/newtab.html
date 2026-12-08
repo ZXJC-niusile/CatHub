@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CatHub 新标签页</title>
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body data-mode="system" data-drawer-side="left">
+  <div id="custom-bg-layer" class="custom-bg-layer"></div>
+  <div id="custom-bg-scrim" class="custom-bg-scrim"></div>
+
+  <!-- Minimal Top Bar: Left CatHub Brand + Optional Right GitHub Trending Trigger -->
+  <header class="topbar">
+    <div class="brand-chip">
+      <img src="../icons/cathub.svg" alt="CatHub" />
+      <span>CatHub</span>
+    </div>
+
+    <button id="btn-trending-toggle" class="trending-trigger hidden" type="button" title="展开 / 收起 GitHub Trending">
+      <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>Trending</span>
+    </button>
+  </header>
+
+  <!-- Floating Transparent GitHub Trending Panel (Right Side, Hidden Until Clicked) -->
+  <aside id="trending-panel" class="trending-panel hidden" aria-label="GitHub Trending">
+    <div class="trending-header">
+      <div class="trending-tabs" id="trending-tabs">
+        <button type="button" class="tr-tab active" data-since="daily">每日</button>
+        <button type="button" class="tr-tab" data-since="weekly">每周</button>
+        <button type="button" class="tr-tab" data-since="monthly">每月</button>
+      </div>
+      <div class="trending-actions">
+        <button type="button" id="btn-trending-refresh" class="icon-btn" title="刷新榜单">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </button>
+        <button type="button" id="btn-trending-close" class="icon-btn" title="收起">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="trending-list" class="trending-list">
+      <div class="trending-state">点击刷新加载 GitHub Trending...</div>
+    </div>
+  </aside>
+
+  <!-- Floating Hover Preview Card for GitHub Trending Repos -->
+  <div id="trending-hover-card" class="trending-hover-card hidden" role="tooltip"></div>
+
+  <!-- Main Stage: Pure Website Icons -->
+  <main class="stage">
+    <section class="shortcuts-section">
+      <div id="shortcuts-grid" class="shortcuts-grid"></div>
+    </section>
+  </main>
+
+  <!-- Configurable Single-Edge Hover Trigger (Left or Right, user-customizable) -->
+  <div id="drawer-edge-trigger" class="drawer-edge-trigger" aria-hidden="true"></div>
+
+  <!-- Slide-out Settings & Actions Drawer -->
+  <aside id="side-drawer" class="side-drawer" aria-label="CatHub 控制抽屉">
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <span class="drawer-title">CatHub 控制面板</span>
+          <button type="button" id="btn-swap-drawer-side" class="icon-btn" title="切换抽屉到左侧 / 右侧">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+          </button>
+        </div>
+        <button type="button" id="btn-drawer-add" class="glass-btn small primary">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7v14"/></svg>
+          <span>添加网站</span>
+        </button>
+      </div>
+
+      <div class="ap-divider"></div>
+
+      <!-- Appearance Mode -->
+      <div class="ap-section">
+        <div class="ap-section-label">外观主题</div>
+        <div class="segmented-grid" id="mode-grid">
+          <button type="button" class="seg-btn" data-mode="light">浅色</button>
+          <button type="button" class="seg-btn" data-mode="dark">深色</button>
+          <button type="button" class="seg-btn" data-mode="system">跟随系统</button>
+          <button type="button" class="seg-btn" data-mode="browser">浏览器色</button>
+        </div>
+
+        <div id="browser-color-bar" class="browser-color-bar hidden">
+          <input id="browser-color-picker" type="color" value="#c8dde0" title="选择纯色背景" />
+          <button type="button" id="btn-eyedropper" class="glass-btn small" style="flex:1;">吸取浏览器顶栏颜色</button>
+        </div>
+      </div>
+
+      <div class="ap-divider"></div>
+
+      <!-- Custom Wallpaper -->
+      <div class="ap-section">
+        <div class="ap-section-head">
+          <span class="ap-section-label">自定义壁纸</span>
+          <div class="ap-head-controls">
+            <label id="wallpaper-toggle-wrap" class="mini-switch hidden" title="显示或暂时隐藏壁纸（不会删除）">
+              <input type="checkbox" id="toggle-wallpaper-visible" checked />
+              <span class="mini-slider"></span>
+            </label>
+            <button type="button" id="btn-clear-custom-bg" class="link-mini-btn danger-link hidden">删除</button>
+          </div>
+        </div>
+
+        <div class="ap-upload-row">
+          <label class="glass-btn small upload-label" for="custom-bg-file">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            <span>上传本地图片</span>
+          </label>
+          <input type="file" id="custom-bg-file" accept="image/*" class="hidden" />
+        </div>
+
+        <div class="ap-url-row">
+          <input id="custom-bg-url" type="text" placeholder="或粘贴图片链接 (https://...)" />
+          <button type="button" id="btn-apply-bg-url" class="glass-btn small primary">应用</button>
+        </div>
+
+        <div id="saved-wallpapers-row" class="saved-wallpapers hidden"></div>
+      </div>
+
+      <!-- Sliders -->
+      <div id="wallpaper-adjust-section" class="ap-section hidden">
+        <div class="ap-divider"></div>
+        <div class="ap-slider-field">
+          <div class="ap-slider-head">
+            <span>壁纸压暗</span>
+            <span id="val-scrim-opacity">20%</span>
+          </div>
+          <input id="slider-scrim-opacity" type="range" min="0" max="75" value="20" />
+        </div>
+
+        <div class="ap-slider-field">
+          <div class="ap-slider-head">
+            <span>壁纸模糊</span>
+            <span id="val-bg-blur">0px</span>
+          </div>
+          <input id="slider-bg-blur" type="range" min="0" max="24" value="0" />
+        </div>
+
+        <div class="ap-slider-field">
+          <div class="ap-slider-head">
+            <span>控件与面板不透明度</span>
+            <span id="val-card-opacity">25%</span>
+          </div>
+          <input id="slider-card-opacity" type="range" min="0" max="85" value="25" />
+        </div>
+      </div>
+
+      <div class="ap-divider"></div>
+
+      <button type="button" id="btn-refresh-icons" class="glass-btn small" style="width:100%;">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        <span>重新获取全部站点高清图标</span>
+      </button>
+
+      <div class="ap-divider"></div>
+
+      <div class="ap-section">
+        <div class="ap-section-label">功能插件</div>
+        <div id="plugin-switch-list" class="plugin-switch-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Add / Edit Shortcut Modal -->
+  <div id="shortcut-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">添加快捷网站</h2>
+        <button id="btn-modal-close" class="icon-close" type="button">✕</button>
+      </div>
+      <form id="shortcut-form">
+        <input type="hidden" id="shortcut-id" />
+        <div class="field">
+          <label for="shortcut-name">网站名称</label>
+          <input id="shortcut-name" type="text" placeholder="例如：哔哩哔哩" required />
+        </div>
+        <div class="field">
+          <label for="shortcut-url">网址 (URL)</label>
+          <input id="shortcut-url" type="text" placeholder="例如：https://www.bilibili.com" required />
+        </div>
+        <div class="field">
+          <div class="icon-field-head">
+            <label>网站图标（输入名称/网址自动推荐，或上传 PNG / JPG / SVG）</label>
+            <button type="button" id="btn-search-icons" class="link-mini-btn">搜索图标</button>
+          </div>
+          <div class="icon-preview-bar">
+            <div id="modal-icon-preview" class="modal-icon-preview">
+              <span class="preview-placeholder">自动</span>
+            </div>
+            <div class="icon-upload-actions">
+              <label class="glass-btn small upload-label" for="shortcut-icon-file">上传 PNG / JPG / SVG</label>
+              <input type="file" id="shortcut-icon-file" accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml" class="hidden" />
+              <button type="button" id="btn-clear-shortcut-icon" class="glass-btn small">恢复默认</button>
+            </div>
+          </div>
+          <div id="icon-suggestions-status" class="icon-suggest-status hidden"></div>
+          <div id="icon-suggestions-grid" class="icon-suggestions-grid hidden"></div>
+          <input type="hidden" id="shortcut-custom-icon" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btn-modal-cancel" class="glass-btn">取消</button>
+          <button type="submit" class="glass-btn primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="newtab-toast" class="toast hidden"></div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="780" viewBox="255 240 780 780" role="img" aria-labelledby="title">
+  <title id="title">CatHub</title>
+  <defs>
+    <linearGradient id="front" gradientUnits="userSpaceOnUse" x1="580" y1="480" x2="580" y2="890">
+      <stop offset="0" stop-color="#282c47"/>
+      <stop offset=".3" stop-color="#292d4b"/>
+      <stop offset="1" stop-color="#373c6d"/>
+    </linearGradient>
+    <linearGradient id="middle" gradientUnits="userSpaceOnUse" x1="500" y1="375" x2="930" y2="615">
+      <stop offset="0" stop-color="#6e7cfd"/>
+      <stop offset=".72" stop-color="#b5a1fb"/>
+      <stop offset=".91" stop-color="#d0b4fc"/>
+      <stop offset="1" stop-color="#e9d8fc"/>
+    </linearGradient>
+    <linearGradient id="back" gradientUnits="userSpaceOnUse" x1="935" y1="548" x2="850" y2="890">
+      <stop offset="0" stop-color="#6f80fc"/>
+      <stop offset=".45" stop-color="#9a91fc"/>
+      <stop offset="1" stop-color="#d2b4fc"/>
+    </linearGradient>
+  </defs>
+  <!-- The two offset browser cards; all gaps are transparent. -->
+  <path fill="url(#back)" d="M934 539 C963 551 979 574 982 604 C984 617 980 632 974 649 L901 825 C885 865 849 890 810 891 L782 891 C811 882 831 862 847 840 C859 821 866 798 873 769 Z"/>
+  <path fill="url(#middle)" d="M447 458 L463 414 C476 377 508 359 542 362 C549 362 555 363 562 364 L861 424 C901 433 927 463 925 498 C925 509 922 521 918 533 L875 670 L872 594 C872 548 838 509 784 499 Z"/>
+  <!-- Browser window, with the cat and control dots cut out of the shape. -->
+  <path fill="url(#front)" fill-rule="evenodd" d="M406 891 C347 879 305 834 304 779 L304 581 C304 520 353 475 412 478 C418 478 422 478 429 479 L771 516 C816 521 853 552 853 595 L853 769 C853 810 831 846 801 865 C802 813 788 757 765 705 C754 680 745 662 737 660 C728 656 712 666 701 674 C684 686 668 701 651 720 C616 715 580 716 546 720 C521 698 490 674 466 661 C454 655 446 662 437 679 C410 728 393 791 395 837 C395 858 399 878 406 891 Z
+  M409 551.5 A19.5 19.5 0 1 0 370 551.5 A19.5 19.5 0 1 0 409 551.5 Z
+  M475 551.5 A19.5 19.5 0 1 0 436 551.5 A19.5 19.5 0 1 0 475 551.5 Z
+  M541 551.5 A19.5 19.5 0 1 0 502 551.5 A19.5 19.5 0 1 0 541 551.5 Z"/>
+</svg>

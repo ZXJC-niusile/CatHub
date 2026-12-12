@@ -31,7 +31,7 @@ CatHub 将常用的 **全能媒体下载**、**视频倍速控制（2.25x–5x�
 
 ## 安装指南（Edge / Chrome 通用）
 
-1. 前往本仓库右侧的 **Releases** 页面，下载最新版的 `CatHub-v1.2.1.zip`。
+1. 打开 [最新发布](https://github.com/ZXJC-niusile/CatHub/releases/latest)，在 **Assets** 中下载文件名形如 `CatHub-v1.2.1.zip` 的扩展安装包。
 2. 将压缩包**解压到一个固定目录**（例如 `D:\CatHub`，安装后请勿删除该目录）。
 3. 打开浏览器扩展管理页：
    - **Microsoft Edge**：地址栏输入 `edge://extensions/`
